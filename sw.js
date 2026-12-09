@@ -1,5 +1,5 @@
 const PREFIX="Dahmouni-";
-const CACHE="Dahmouni-v1796817623453";
+const CACHE="Dahmouni-v1796826016669";
 const ASSETS=['./','./index.html','./manifest.json','./icon.png','./icon-192.png'];
 self.addEventListener('install',e=>{
 self.skipWaiting();

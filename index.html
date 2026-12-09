@@ -21,7 +21,6 @@
     body {
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
     }
-
     /* Cadre ovale vertical (pour Décès) */
     .oval-frame {
       width: 110px;
@@ -31,7 +30,6 @@
       border: 3px solid #d4af37;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9), inset 0 0 12px rgba(0, 0, 0, 0.8);
     }
-
     /* Ruban doré incliné (pour Décès) */
     .gold-ribbon {
       position: absolute;
@@ -44,7 +42,6 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.8);
       z-index: 20;
     }
-
     .arabic-text {
       font-family: 'Cairo', sans-serif !important;
       letter-spacing: 0px !important;
@@ -52,7 +49,6 @@
       direction: rtl !important;
       text-align: center;
     }
-
     /* Menu Cards (Admin) */
     .menu-card {
       aspect-ratio: 1 / 1;
@@ -83,7 +79,6 @@
       margin-bottom: 0.5rem;
       color: #d4af37;
     }
-
     /* Carte Posts (ratio 4:3) */
     .posts-card {
       position: relative;
@@ -128,7 +123,7 @@
       color: #ffffff;
       text-shadow: 0 2px 12px rgba(0,0,0,0.9);
       line-height: 1.3;
-      word-break: break-word;
+      white-space: nowrap;
       max-width: 100%;
       padding-left: 0.25rem;
       font-family: 'Cairo', sans-serif;
@@ -182,32 +177,68 @@
       margin-top: 0;
       line-height: 1.2;
     }
-
-    /* Public page */
+    .video-loader-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #27272a;
+      overflow: hidden;
+    }
+    .video-loader-bar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #b38728, #fcf6ba, #d4af37);
+      transition: width 0.2s linear;
+    }
+    @keyframes video-spin {
+      to { transform: rotate(360deg); }
+    }
+    .video-spinner {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top-color: #d4af37;
+      animation: video-spin 0.9s linear infinite;
+    }
+    /* Public page : bouton roue dentée dorée */
     .admin-btn {
       position: fixed;
       top: 1rem;
       right: 1rem;
       z-index: 100;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0;
+      line-height: 0;
       background: rgba(26,26,26,0.9);
       backdrop-filter: blur(10px);
       border: 1px solid #3f3f3f;
-      color: #d4af37;
-      padding: 0.5rem 1.2rem;
-      border-radius: 2rem;
-      font-size: 0.9rem;
-      font-weight: 600;
+      color: transparent;
+      border-radius: 50%;
       cursor: pointer;
       transition: all 0.2s ease;
-      font-family: 'Cairo', sans-serif;
       box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .admin-btn::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M19.96%2010.02%20L22.85%2010.19%20L22.85%2013.81%20L19.96%2013.98%20L19.03%2016.23%20L20.95%2018.40%20L18.40%2020.95%20L16.23%2019.03%20L13.98%2019.96%20L13.81%2022.85%20L10.19%2022.85%20L10.02%2019.96%20L7.77%2019.03%20L5.60%2020.95%20L3.05%2018.40%20L4.97%2016.23%20L4.04%2013.98%20L1.15%2013.81%20L1.15%2010.19%20L4.04%2010.02%20L4.97%207.77%20L3.05%205.60%20L5.60%203.05%20L7.77%204.97%20L10.02%204.04%20L10.19%201.15%20L13.81%201.15%20L13.98%204.04%20L16.23%204.97%20L18.40%203.05%20L20.95%205.60%20L19.03%207.77Z%20M8.4%2012a3.6%203.6%200%201%200%207.2%200a3.6%203.6%200%201%200%20-7.2%200Z'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill-rule='evenodd'%20d='M19.96%2010.02%20L22.85%2010.19%20L22.85%2013.81%20L19.96%2013.98%20L19.03%2016.23%20L20.95%2018.40%20L18.40%2020.95%20L16.23%2019.03%20L13.98%2019.96%20L13.81%2022.85%20L10.19%2022.85%20L10.02%2019.96%20L7.77%2019.03%20L5.60%2020.95%20L3.05%2018.40%20L4.97%2016.23%20L4.04%2013.98%20L1.15%2013.81%20L1.15%2010.19%20L4.04%2010.02%20L4.97%207.77%20L3.05%205.60%20L5.60%203.05%20L7.77%204.97%20L10.02%204.04%20L10.19%201.15%20L13.81%201.15%20L13.98%204.04%20L16.23%204.97%20L18.40%203.05%20L20.95%205.60%20L19.03%207.77Z%20M8.4%2012a3.6%203.6%200%201%200%207.2%200a3.6%203.6%200%201%200%20-7.2%200Z'/%3E%3C/svg%3E") center / contain no-repeat;
     }
     .admin-btn:hover {
       background: rgba(40,40,40,0.95);
       border-color: #d4af37;
       transform: scale(1.05);
     }
-  </style>
+</style>
 
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#000000">
@@ -241,8 +272,7 @@
 <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="./splash-640x1136.png">
 </head>
 <body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col items-center justify-start p-4" dir="ltr">
-
-  <!-- ==================== PAGE PUBLIQUE (principale) ==================== -->
+<!-- ==================== PAGE PUBLIQUE (principale) ==================== -->
   <div id="mainPage" class="flex flex-col items-center justify-center min-h-[80vh] w-full space-y-6 relative">
     <!-- Bouton Admin en haut à droite -->
     <button id="adminToggleBtn" class="admin-btn">👑 Admin</button>
@@ -300,6 +330,15 @@
         </svg>
         <span class="text-base font-bold text-zinc-100">منشورات</span>
         <span class="text-xs text-amber-400/70">عام</span>
+      </div>
+
+      <!-- Bouton Vidéo -->
+      <div id="showVideoBtn" class="menu-card">
+        <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+        </svg>
+        <span class="text-base font-bold text-zinc-100">فيديو</span>
+        <span class="text-xs text-amber-400/70">إعلان</span>
       </div>
     </div>
   </div>
@@ -465,62 +504,134 @@
     </div>
   </div>
 
+  <!-- ==================== MODULE VIDÉO ==================== -->
+  <div id="videoModule" class="hidden flex flex-col items-center justify-start w-full space-y-6 p-4" style="display: none; min-height: 100vh;">
+    <!-- Barre de retour -->
+    <div class="w-full max-w-[320px] flex justify-start">
+      <button id="backFromVideo" class="flex items-center gap-2 text-zinc-400 hover:text-zinc-100 transition text-sm font-medium bg-zinc-900/80 px-4 py-2 rounded-xl border border-zinc-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12H3M15 6l-6 6 6 6" />
+        </svg>
+        العودة
+      </button>
+    </div>
+    <h1 class="text-base font-semibold text-zinc-400">Dahmouni Vidéo</h1>
+
+    <!-- Aperçu identique au rendu final (même fonction de dessin que l'export) -->
+    <div class="w-full max-w-[320px] p-1 bg-zinc-900 rounded-3xl border border-zinc-800">
+      <canvas id="videoPreviewCanvas" class="w-full block rounded-2xl bg-black" style="cursor:pointer;"></canvas>
+    </div>
+    <p class="text-[11px] text-zinc-500 text-center" style="margin-top:-0.75rem;">Aperçu identique au rendu final · touchez pour pause / lecture</p>
+    <video id="videoBgPreview" muted loop playsinline style="position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none;"></video>
+
+    <!-- Contrôles Vidéo -->
+    <div class="w-full max-w-[320px] bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl">
+      <!-- Upload vidéo -->
+      <div>
+        <label class="block text-xs text-zinc-400 mb-1 font-medium">Vidéo source</label>
+        <label for="videoUploader" class="flex items-center justify-center gap-2 w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-xl cursor-pointer text-sm font-medium text-zinc-200 active:scale-[0.98] transition">
+          <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path>
+          </svg>
+          Choisir une vidéo
+        </label>
+        <input type="file" id="videoUploader" accept="video/*" class="hidden">
+        <p id="videoFileInfo" class="text-[11px] text-zinc-500 mt-1 break-all"></p>
+      </div>
+      <!-- Grand titre -->
+      <div>
+        <label for="videoMainTitleInput" class="block text-xs text-zinc-400 mb-1 font-medium">Titre principal</label>
+        <input type="text" id="videoMainTitleInput" placeholder="Saisir le titre..." class="w-full py-3 px-4 bg-zinc-900 border border-zinc-700 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 text-sm">
+      </div>
+      <!-- Sous-titre -->
+      <div>
+        <label for="videoSubTitleInput" class="block text-xs text-zinc-400 mb-1 font-medium">Sous-titre</label>
+        <input type="text" id="videoSubTitleInput" placeholder="Saisir le sous-titre..." class="w-full py-3 px-4 bg-zinc-900 border border-zinc-700 rounded-xl text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 text-sm">
+      </div>
+      <!-- Générer -->
+      <div class="pt-2">
+        <button type="button" id="videoRenderBtn" class="w-full py-3.5 px-4 bg-amber-600 hover:bg-amber-500 active:scale-[0.98] transition text-white font-semibold rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm">
+          Générer la vidéo HD (1080p)
+        </button>
+        <p class="text-[11px] text-zinc-500 mt-2 text-center">Le rendu dure autant que la vidéo (en temps réel). Gardez l'écran allumé.</p>
+      </div>
+    </div>
+
+    <!-- Résultat : aperçu avant téléchargement -->
+    <div id="videoResultBox" class="w-full max-w-[320px] bg-zinc-900/80 border border-zinc-800 rounded-3xl p-5 space-y-4 shadow-xl" style="display: none;">
+      <label class="block text-xs text-zinc-400 font-medium">Aperçu du rendu</label>
+      <video id="videoResultPreview" controls playsinline class="w-full rounded-xl bg-black"></video>
+      <p id="videoResultInfo" class="text-[11px] text-zinc-500 text-center"></p>
+      <a id="videoDownloadLink" class="w-full py-3.5 px-4 bg-amber-600 hover:bg-amber-500 active:scale-[0.98] transition text-white font-semibold rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm">
+        Télécharger la vidéo
+      </a>
+    </div>
+
+    <!-- Overlay de chargement -->
+    <div id="videoLoader" class="fixed inset-0 bg-black/90 z-[150] flex flex-col items-center justify-center gap-5 p-8" style="display: none;">
+      <div class="video-spinner"></div>
+      <p id="videoLoaderLabel" class="text-amber-400 font-bold text-sm">Rendu en cours…</p>
+      <div class="w-full max-w-[280px] video-loader-bar">
+        <div id="videoLoaderFill"></div>
+      </div>
+      <p id="videoLoaderPct" class="text-zinc-400 text-xs">0%</p>
+      <button type="button" id="videoCancelBtn" class="mt-2 px-5 py-2 rounded-xl border border-zinc-700 text-zinc-300 text-xs">Annuler</button>
+    </div>
+  </div>
+
   <!-- ==================== SCRIPTS ==================== -->
-  <script>
+<script>
     // ---------- NAVIGATION GLOBALE ----------
     const mainPage = document.getElementById('mainPage');
     const adminDashboard = document.getElementById('adminDashboard');
     const decesModule = document.getElementById('decesModule');
     const postsModule = document.getElementById('postsModule');
-
     const adminToggleBtn = document.getElementById('adminToggleBtn');
     const backToMainBtn = document.getElementById('backToMainBtn');
     const showDecesBtn = document.getElementById('showDecesBtn');
     const showPostsBtn = document.getElementById('showPostsBtn');
     const backFromDeces = document.getElementById('backFromDeces');
     const backFromPosts = document.getElementById('backFromPosts');
-
     // Afficher la page publique par défaut
     mainPage.style.display = 'flex';
     adminDashboard.style.display = 'none';
     decesModule.style.display = 'none';
     postsModule.style.display = 'none';
-
     function showAdmin() {
+      videoModule.style.display = 'none';
       mainPage.style.display = 'none';
       adminDashboard.style.display = 'flex';
       decesModule.style.display = 'none';
       postsModule.style.display = 'none';
     }
-
     function showMain() {
+      videoModule.style.display = 'none';
       mainPage.style.display = 'flex';
       adminDashboard.style.display = 'none';
       decesModule.style.display = 'none';
       postsModule.style.display = 'none';
     }
-
     function showDeces() {
+      videoModule.style.display = 'none';
       mainPage.style.display = 'none';
       adminDashboard.style.display = 'none';
       decesModule.style.display = 'flex';
       postsModule.style.display = 'none';
     }
-
     function showPosts() {
+      videoModule.style.display = 'none';
       mainPage.style.display = 'none';
       adminDashboard.style.display = 'none';
       decesModule.style.display = 'none';
       postsModule.style.display = 'flex';
+      fitPostsTitle();
     }
-
     adminToggleBtn.addEventListener('click', showAdmin);
     backToMainBtn.addEventListener('click', showMain);
     showDecesBtn.addEventListener('click', showDeces);
     showPostsBtn.addEventListener('click', showPosts);
     backFromDeces.addEventListener('click', showAdmin);
     backFromPosts.addEventListener('click', showAdmin);
-
     // ---------- MODULE DÉCÈS ----------
     const imageUploader = document.getElementById('imageUploader');
     const photoPreview = document.getElementById('photoPreview');
@@ -533,7 +644,6 @@
     const genderTitle = document.getElementById('genderTitle');
     const btnHomme = document.getElementById('btnHomme');
     const btnFemme = document.getElementById('btnFemme');
-
     const currentYear = new Date().getFullYear();
     const defaultOpt = document.createElement('option');
     defaultOpt.value = "";
@@ -546,7 +656,6 @@
       opt.textContent = y;
       birthSelect.appendChild(opt);
     }
-
     imageUploader.addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (file) {
@@ -559,12 +668,10 @@
         reader.readAsDataURL(file);
       }
     });
-
     nameInput.addEventListener('input', function(e) {
       const value = e.target.value.trim();
       nameDisplay.textContent = value !== '' ? value : 'Nom & Prénom';
     });
-
     function updateDates() {
       const b = birthSelect.value;
       if (b !== "") {
@@ -575,7 +682,6 @@
     }
     birthSelect.addEventListener('change', updateDates);
     updateDates();
-
     function setGender(gender) {
       if (gender === 'Homme') {
         genderTitle.textContent = 'الفقيد';
@@ -589,30 +695,81 @@
         defaultSilhouette.innerHTML = '<path d="M12 2C9.79 2 8 3.79 8 6s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 12c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z"/>';
       }
     }
-
-    async function exportDecesCard() {
-      const card = document.getElementById('memorialCard');
+    // Export PNG haute définition : largeur cible fixe, indépendante de l'écran
+    async function exportCardToPng(card, targetWidth, filename, bg) {
       await document.fonts.ready;
-      html2canvas(card, {
-        scale: 3,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: '#000000',
-        logging: false
-      }).then(canvas => {
-        const link = document.createElement('a');
-        link.download = 'dahmouni-deces.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      }).catch(err => {
+      // Attend que toutes les images visibles soient chargées et décodées
+      const imgs = Array.from(card.querySelectorAll('img')).filter(i => i.getAttribute('src') && !i.classList.contains('hidden'));
+      await Promise.all(imgs.map(i => i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; })));
+      await Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : null));
+
+      const rect = card.getBoundingClientRect();
+      const scale = Math.min(8, targetWidth / rect.width);
+
+      // html2canvas ignore object-fit: cover (l'image serait étirée).
+      // On pré-découpe donc chaque image "cover" à la bonne proportion.
+      const covered = [];
+      imgs.forEach((img, i) => {
+        if (getComputedStyle(img).objectFit !== 'cover' || !img.naturalWidth) return;
+        const r = img.getBoundingClientRect();
+        const cw = Math.round(r.width * scale);
+        const ch = Math.round(r.height * scale);
+        const k = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+        const sw = cw / k;
+        const sh = ch / k;
+        const c = document.createElement('canvas');
+        c.width = cw;
+        c.height = ch;
+        const cx = c.getContext('2d');
+        cx.imageSmoothingQuality = 'high';
+        cx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, cw, ch);
+        img.setAttribute('data-export-id', i);
+        covered.push({ id: String(i), url: c.toDataURL('image/jpeg', 0.95) });
+      });
+
+      let canvas;
+      try {
+        canvas = await html2canvas(card, {
+          scale: scale,
+          useCORS: true,
+          backgroundColor: bg,
+          logging: false,
+          imageTimeout: 20000,
+          onclone: (doc) => {
+            covered.forEach(item => {
+              const el = doc.querySelector(`[data-export-id="${item.id}"]`);
+              if (el) {
+                el.src = item.url;
+                el.style.objectFit = 'fill';
+              }
+            });
+          }
+        });
+      } finally {
+        imgs.forEach(img => img.removeAttribute('data-export-id'));
+      }
+      // Blob au lieu de dataURL : fiable sur mobile pour les grandes images
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      if (!blob) throw new Error('Image vide');
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    }
+    async function exportDecesCard() {
+      try {
+        await exportCardToPng(document.getElementById('memorialCard'), 2160, 'dahmouni-deces.png', '#000000');
+      } catch (err) {
         console.error('Erreur export :', err);
         alert('Erreur lors de la génération de l\'image.');
-      });
+      }
     }
-
     window.setGender = setGender;
     window.exportDecesCard = exportDecesCard;
-
     // ---------- MODULE POSTS ----------
     const postsImageUploader = document.getElementById('postsImageUploader');
     const postsBgImage = document.getElementById('postsBgImage');
@@ -620,7 +777,6 @@
     const postsSubTitleInput = document.getElementById('postsSubTitleInput');
     const postsMainTitle = document.getElementById('postsMainTitle');
     const postsSubTitle = document.getElementById('postsSubTitle');
-
     postsImageUploader.addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (file) {
@@ -633,47 +789,570 @@
         reader.readAsDataURL(file);
       }
     });
-
+    // Titre sur une seule ligne : la taille diminue jusqu'à ce que tout tienne
+    function fitPostsTitle() {
+      postsMainTitle.style.fontSize = '';
+      const avail = postsMainTitle.clientWidth;
+      const need = postsMainTitle.scrollWidth;
+      if (avail <= 0 || need <= avail) return;
+      const base = parseFloat(getComputedStyle(postsMainTitle).fontSize);
+      postsMainTitle.style.fontSize = Math.max(6, base * avail / need) + 'px';
+    }
+    document.fonts.ready.then(fitPostsTitle);
     postsMainTitleInput.addEventListener('input', function() {
       const val = this.value.trim();
       postsMainTitle.textContent = val !== '' ? val : 'عنوان رئيسي';
+      document.fonts.load('800 16px Cairo', val || 'ع').then(fitPostsTitle).catch(fitPostsTitle);
+      fitPostsTitle();
     });
     postsSubTitleInput.addEventListener('input', function() {
       const val = this.value.trim();
       postsSubTitle.textContent = val !== '' ? val : 'نص فرعي';
     });
-
     async function exportPostsCard() {
-      const card = document.getElementById('postsCard');
-      await document.fonts.ready;
-      const rect = card.getBoundingClientRect();
-      html2canvas(card, {
-        scale: 3,
-        useCORS: true,
-        allowTaint: true,
-        backgroundColor: '#0a0a0a',
-        logging: false,
-        width: rect.width,
-        height: rect.height
-      }).then(canvas => {
-        const link = document.createElement('a');
-        link.download = 'dahmouni-post.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      }).catch(err => {
+      try {
+        fitPostsTitle();
+        await exportCardToPng(document.getElementById('postsCard'), 2400, 'dahmouni-post.png', '#0a0a0a');
+      } catch (err) {
         console.error('Erreur export :', err);
         alert('Erreur lors de la génération de l\'image.');
-      });
+      }
     }
     window.exportPostsCard = exportPostsCard;
-  </script>
+
+    // ---------- MODULE VIDÉO ----------
+    const videoModule = document.getElementById('videoModule');
+    const showVideoBtn = document.getElementById('showVideoBtn');
+    const backFromVideo = document.getElementById('backFromVideo');
+    const videoPreviewCanvas = document.getElementById('videoPreviewCanvas');
+    const videoUploader = document.getElementById('videoUploader');
+    const videoFileInfo = document.getElementById('videoFileInfo');
+    const videoBgPreview = document.getElementById('videoBgPreview');
+    const videoMainTitleInput = document.getElementById('videoMainTitleInput');
+    const videoSubTitleInput = document.getElementById('videoSubTitleInput');
+    const videoRenderBtn = document.getElementById('videoRenderBtn');
+    const videoResultBox = document.getElementById('videoResultBox');
+    const videoResultPreview = document.getElementById('videoResultPreview');
+    const videoResultInfo = document.getElementById('videoResultInfo');
+    const videoDownloadLink = document.getElementById('videoDownloadLink');
+    const videoLoader = document.getElementById('videoLoader');
+    const videoLoaderLabel = document.getElementById('videoLoaderLabel');
+    const videoLoaderFill = document.getElementById('videoLoaderFill');
+    const videoLoaderPct = document.getElementById('videoLoaderPct');
+    const videoCancelBtn = document.getElementById('videoCancelBtn');
+
+    const FADE_SECONDS = 1;        // durée du fondu d'entrée et de sortie
+    const VIDEO_FPS = 30;
+    const GOLD = '#d4af37';
+    const LOGO_URL = 'https://i.ibb.co/cpsG8Zw/1000125126-remove-bg-io.png';
+
+    let videoSourceUrl = null;     // URL de la vidéo importée
+    let resultUrl = null;          // URL du rendu final
+    let logoImg = null;            // logo prêt pour le canvas
+    let logoPromise = null;
+    let cancelRender = false;
+    let isRendering = false;
+    let previewUserPaused = false;
+
+    showVideoBtn.addEventListener('click', showVideo);
+    backFromVideo.addEventListener('click', showAdmin);
+
+    function showVideo() {
+      mainPage.style.display = 'none';
+      adminDashboard.style.display = 'none';
+      decesModule.style.display = 'none';
+      postsModule.style.display = 'none';
+      videoModule.style.display = 'flex';
+    }
+
+    function sleep(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    // Logo chargé avec CORS (sinon le canvas serait "tainted" et la vidéo vide)
+    function loadLogo() {
+      if (logoPromise) return logoPromise;
+      logoPromise = new Promise(resolve => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => { logoImg = img; resolve(img); };
+        img.onerror = () => { logoPromise = null; resolve(null); };
+        img.src = LOGO_URL;
+      });
+      return logoPromise;
+    }
+    loadLogo();
+
+    // Format de sortie selon l'orientation de la source (pas de recadrage excessif)
+    function getOutputSize(vw, vh) {
+      if (vh > vw * 1.05) return { w: 1080, h: 1920 };   // vertical (téléphone)
+      if (vw > vh * 1.05) return { w: 1920, h: 1080 };   // horizontal
+      return { w: 1080, h: 1080 };                        // carré
+    }
+
+    videoUploader.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (videoSourceUrl) URL.revokeObjectURL(videoSourceUrl);
+      videoSourceUrl = URL.createObjectURL(file);
+      previewUserPaused = false;
+      videoBgPreview.onloadedmetadata = sizePreviewCanvas;
+      videoBgPreview.src = videoSourceUrl;
+      videoBgPreview.play().catch(() => {});
+      videoFileInfo.textContent = `${file.name} (${(file.size / 1048576).toFixed(1)} Mo)`;
+      videoResultBox.style.display = 'none';
+    });
+
+    // L'aperçu relit les champs à chaque image ; on s'assure juste que la police est chargée
+    function warmFonts() {
+      document.fonts.load('800 96px Cairo', videoMainTitleInput.value || 'ع').catch(() => {});
+      document.fonts.load('500 52px Cairo', videoSubTitleInput.value || 'ع').catch(() => {});
+    }
+    videoMainTitleInput.addEventListener('input', warmFonts);
+    videoSubTitleInput.addEventListener('input', warmFonts);
+
+    // Meilleur format disponible : MP4 uniquement s'il est réellement en H.264
+    // (un MP4 sans codec précisé peut contenir du VP9, mal lu par iPhone/WhatsApp)
+    function pickVideoMime() {
+      const candidates = [
+        'video/mp4;codecs=avc1.640028,mp4a.40.2',
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm'
+      ];
+      return candidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+    }
+
+    function setLoaderProgress(pct) {
+      const v = Math.max(0, Math.min(100, Math.round(pct)));
+      videoLoaderFill.style.width = v + '%';
+      videoLoaderPct.textContent = v + '%';
+    }
+
+    // Fondu : 0 = noir, 1 = image pleine (entrée au début, sortie à la fin)
+    function computeFade(t, duration) {
+      const fadeIn = Math.min(1, t / FADE_SECONDS);
+      const fadeOut = Math.min(1, Math.max(0, (duration - t) / FADE_SECONDS));
+      return Math.max(0, Math.min(fadeIn, fadeOut));
+    }
+
+    // Découpe un texte en lignes selon la largeur disponible
+    function wrapLines(ctx, text, maxWidth) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let line = '';
+      words.forEach(word => {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = test;
+        }
+      });
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    // Réduit la taille de police jusqu'à ce que le texte tienne en maxLines lignes
+    function fitText(ctx, text, weight, maxSize, minSize, maxW, maxLines) {
+      let size = maxSize;
+      let lines;
+      for (;;) {
+        ctx.font = `${weight} ${size}px Cairo, sans-serif`;
+        lines = wrapLines(ctx, text, maxW);
+        if (lines.length <= maxLines || size <= minSize) break;
+        size -= 4;
+      }
+      return { size, lines };
+    }
+
+    // Dessine une image du rendu (fade : 0 = noir, 1 = pleine)
+    function drawVideoFrame(ctx, W, H, srcVideo, title, subtitle, fade) {
+      const u = Math.min(W, H) / 1080;
+      const margin = (W > H ? 110 : 70) * u;
+      const maxW = W - margin * 2;
+
+      // 1. Vidéo en mode "cover"
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, W, H);
+      if (srcVideo && srcVideo.videoWidth) {
+        const vw = srcVideo.videoWidth;
+        const vh = srcVideo.videoHeight;
+        const scale = Math.max(W / vw, H / vh);
+        const dw = vw * scale;
+        const dh = vh * scale;
+        ctx.drawImage(srcVideo, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      }
+
+      // 2. Dégradé sombre en bas (comme la carte Posts)
+      const grad = ctx.createLinearGradient(0, H, 0, H * 0.4);
+      grad.addColorStop(0, 'rgba(0,0,0,0.95)');
+      grad.addColorStop(0.55, 'rgba(0,0,0,0.5)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 3. Contenu (texte + signature)
+      ctx.direction = 'rtl';
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'right';
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = 24 * u;
+
+      const barH = 140 * u;
+      let y = H - barH - 48 * u;           // base de la dernière ligne
+
+      // Taille du titre calculée d'abord (une seule ligne) pour garder la hiérarchie titre > sous-titre
+      let tsize = 88 * u;
+      if (title) {
+        ctx.font = `800 ${tsize}px Cairo, sans-serif`;
+        const tw = ctx.measureText(title).width;
+        if (tw > maxW) tsize = Math.max(10, Math.floor(88 * u * maxW / tw));
+      }
+
+      if (subtitle) {
+        const subMax = title ? Math.min(52 * u, tsize * 0.7) : 52 * u;
+        const sub = fitText(ctx, subtitle, 500, subMax, Math.min(30 * u, subMax), maxW, 2);
+        const lh = sub.size * 1.25;
+        ctx.fillStyle = GOLD;
+        sub.lines.forEach((l, i) => ctx.fillText(l, W - margin, y - (sub.lines.length - 1 - i) * lh));
+        y -= (sub.lines.length - 1) * lh + lh + 10 * u;
+      }
+      if (title) {
+        // Titre sur une seule ligne : la taille diminue jusqu'à ce que tout tienne
+        ctx.font = `800 ${tsize}px Cairo, sans-serif`;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(title, W - margin, y);
+      }
+
+      // Bandeau signature
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.fillRect(0, H - barH, W, barH);
+      ctx.fillStyle = 'rgba(212,175,55,0.35)';
+      ctx.fillRect(0, H - barH, W, 2 * u);
+      if (logoImg) {
+        const lh = 64 * u;
+        const lw = logoImg.naturalWidth * (lh / logoImg.naturalHeight);
+        ctx.drawImage(logoImg, (W - lw) / 2, H - barH + 14 * u, lw, lh);
+      }
+      ctx.font = `600 ${30 * u}px Cairo, sans-serif`;
+      ctx.fillStyle = GOLD;
+      ctx.textAlign = 'center';
+      ctx.fillText('الصفحة الرسمية لمدينة الدحموني', W / 2, H - 32 * u);
+
+      // 4. Fondu noir par-dessus tout (vidéo + texte + signature)
+      if (fade < 1) {
+        ctx.fillStyle = '#000';
+        ctx.globalAlpha = 1 - fade;
+        ctx.fillRect(0, 0, W, H);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    // ---------- Correction de la durée (WebM) ----------
+    // MediaRecorder écrit un WebM sans durée : la galerie affiche alors 0:00.
+    // On insère l'élément "Duration" dans l'en-tête du fichier.
+    function findBytes(b, pattern, from, to) {
+      const end = Math.min(to === undefined ? b.length : to, b.length) - pattern.length;
+      for (let i = from; i <= end; i++) {
+        let ok = true;
+        for (let j = 0; j < pattern.length; j++) {
+          if (b[i + j] !== pattern[j]) { ok = false; break; }
+        }
+        if (ok) return i;
+      }
+      return -1;
+    }
+
+    // Lit un entier de taille variable (EBML) : { len, value, unknown }
+    function readVint(b, p) {
+      const first = b[p];
+      let len = 1;
+      let mask = 0x80;
+      while (len <= 8 && !(first & mask)) { len++; mask >>= 1; }
+      let value = first & (mask - 1);
+      let unknown = value === mask - 1;
+      for (let i = 1; i < len; i++) {
+        value = value * 256 + b[p + i];
+        if (b[p + i] !== 0xFF) unknown = false;
+      }
+      return { len, value, unknown };
+    }
+
+    function writeVint(len, value) {
+      const out = new Uint8Array(len);
+      let v = value;
+      for (let i = len - 1; i >= 0; i--) { out[i] = v % 256; v = Math.floor(v / 256); }
+      out[0] |= 0x80 >> (len - 1);
+      return out;
+    }
+
+    // Retourne un nouveau Blob avec la durée, ou le blob d'origine si rien à faire
+    async function addWebmDuration(blob, seconds) {
+      try {
+        const b = new Uint8Array(await blob.arrayBuffer());
+        const head = b.subarray(0, 4096);
+        const seg = findBytes(head, [0x18, 0x53, 0x80, 0x67], 0);
+        if (seg < 0) return blob;
+        const segSize = readVint(b, seg + 4);
+        const segData = seg + 4 + segSize.len;
+        const info = findBytes(head, [0x15, 0x49, 0xA9, 0x66], segData);
+        if (info < 0) return blob;
+        const infoSize = readVint(b, info + 4);
+        const infoData = info + 4 + infoSize.len;
+        const infoEnd = infoData + infoSize.value;
+        if (findBytes(b, [0x44, 0x89], infoData, infoEnd) >= 0) return blob;   // durée déjà présente
+
+        // Échelle de temps (1 ms par défaut)
+        let scale = 1000000;
+        const ts = findBytes(b, [0x2A, 0xD7, 0xB1], infoData, infoEnd);
+        if (ts >= 0) {
+          const l = readVint(b, ts + 3);
+          let v = 0;
+          for (let i = 0; i < l.value; i++) v = v * 256 + b[ts + 3 + l.len + i];
+          if (v > 0) scale = v;
+        }
+
+        const dur = new Uint8Array(11);
+        dur.set([0x44, 0x89, 0x88]);
+        new DataView(dur.buffer).setFloat64(3, seconds * 1e9 / scale);
+
+        const newInfoSize = infoSize.value + dur.length;
+        if (newInfoSize >= Math.pow(2, 7 * infoSize.len) - 1) return blob;
+
+        // Si la taille du Segment est connue, elle augmente aussi
+        const first = b.slice(0, info + 4);
+        if (!segSize.unknown) first.set(writeVint(segSize.len, segSize.value + dur.length), seg + 4);
+
+        return new Blob(
+          [first, writeVint(infoSize.len, newInfoSize), b.subarray(infoData, infoEnd), dur, b.subarray(infoEnd)],
+          { type: blob.type }
+        );
+      } catch (e) {
+        console.error('Correction durée impossible :', e);
+        return blob;
+      }
+    }
+
+    videoCancelBtn.addEventListener('click', () => { cancelRender = true; });
+
+    async function renderVideo() {
+      if (!videoSourceUrl) {
+        alert('Choisissez d\'abord une vidéo.');
+        return;
+      }
+      if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+        alert('Ce navigateur ne permet pas l\'export vidéo.');
+        return;
+      }
+
+      const title = videoMainTitleInput.value.trim();
+      const subtitle = videoSubTitleInput.value.trim();
+      const mime = pickVideoMime();
+
+      cancelRender = false;
+      videoRenderBtn.disabled = true;
+      videoResultBox.style.display = 'none';
+      isRendering = true;
+      videoBgPreview.pause();
+      videoLoaderLabel.textContent = 'Préparation…';
+      setLoaderProgress(0);
+      videoLoader.style.display = 'flex';
+
+      // Tout ce qui exige un geste de l'utilisateur est lancé ici (iOS)
+      const src = document.createElement('video');
+      src.src = videoSourceUrl;
+      src.playsInline = true;
+      src.preload = 'auto';
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new AC();
+      audioCtx.resume().catch(() => {});
+      const gain = audioCtx.createGain();
+      const audioDest = audioCtx.createMediaStreamDestination();
+      // Le son est capté sans être envoyé aux haut-parleurs
+      audioCtx.createMediaElementSource(src).connect(gain);
+      gain.connect(audioDest);
+      gain.gain.value = 0;
+
+      let stream = null;
+      let recorder = null;
+      let pausedMs = 0;
+      let pauseStart = 0;
+      const onVisibility = () => {
+        if (!recorder) return;
+        if (document.hidden) {
+          pauseStart = performance.now();
+          src.pause();
+          if (recorder.state === 'recording') recorder.pause();
+        } else {
+          if (pauseStart) { pausedMs += performance.now() - pauseStart; pauseStart = 0; }
+          if (recorder.state === 'paused') recorder.resume();
+          if (!src.ended) src.play().catch(() => {});
+        }
+      };
+
+      try {
+        // Débloque la lecture (iOS), puis revient au début
+        await src.play();
+        src.pause();
+        if (src.currentTime > 0) {
+          src.currentTime = 0;
+          await new Promise(r => src.addEventListener('seeked', r, { once: true }));
+        }
+        const duration = src.duration;
+        if (!isFinite(duration) || duration <= 0) {
+          throw new Error('Durée de la vidéo inconnue');
+        }
+
+        const { w: W, h: H } = getOutputSize(src.videoWidth, src.videoHeight);
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // Polices (sous-ensemble arabe de Cairo) et logo prêts avant la 1re image
+        await Promise.all([
+          document.fonts.load('800 96px Cairo', title || 'ع'),
+          document.fonts.load('500 52px Cairo', subtitle || 'ع'),
+          document.fonts.load('600 30px Cairo', 'الصفحة الرسمية لمدينة الدحموني'),
+          loadLogo()
+        ]);
+
+        // 1re image (noire) dessinée avant le début de l'enregistrement
+        drawVideoFrame(ctx, W, H, src, title, subtitle, 0);
+
+        stream = canvas.captureStream(VIDEO_FPS);
+        audioDest.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+
+        const options = {
+          videoBitsPerSecond: W * H > 1500000 ? 12000000 : 8000000,
+          audioBitsPerSecond: 192000
+        };
+        if (mime) options.mimeType = mime;
+        recorder = new MediaRecorder(stream, options);
+        const chunks = [];
+        recorder.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+        const stopped = new Promise(resolve => { recorder.onstop = resolve; });
+        document.addEventListener('visibilitychange', onVisibility);
+
+        videoLoaderLabel.textContent = 'Rendu en cours…';
+        recorder.start(250);
+        const recordStart = performance.now();
+        await src.play();
+
+        // Boucle de rendu en temps réel
+        await new Promise(resolve => {
+          let done = false;
+          const finish = () => { if (!done) { done = true; resolve(); } };
+          src.addEventListener('ended', finish, { once: true });
+          const tick = () => {
+            if (done) return;
+            if (cancelRender) { finish(); return; }
+            const t = src.currentTime;
+            const fade = computeFade(t, duration);
+            drawVideoFrame(ctx, W, H, src, title, subtitle, fade);
+            gain.gain.value = fade;
+            setLoaderProgress((t / duration) * 100);
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+
+        if (!cancelRender) {
+          // Image finale noire maintenue un instant, puis arrêt propre
+          videoLoaderLabel.textContent = 'Finalisation…';
+          gain.gain.value = 0;
+          drawVideoFrame(ctx, W, H, src, title, subtitle, 0);
+          setLoaderProgress(100);
+          await sleep(300);
+        }
+        if (recorder.state !== 'inactive') recorder.stop();
+        await stopped;
+        if (cancelRender) return;
+        const recordedSeconds = (performance.now() - recordStart - pausedMs) / 1000;
+
+        const type = recorder.mimeType || mime || 'video/webm';
+        const ext = type.includes('mp4') ? 'mp4' : 'webm';
+        let blob = new Blob(chunks, { type: type.split(';')[0] });
+        if (ext === 'webm') blob = await addWebmDuration(blob, recordedSeconds);
+        if (resultUrl) URL.revokeObjectURL(resultUrl);
+        resultUrl = URL.createObjectURL(blob);
+
+        videoResultPreview.src = resultUrl;
+        videoDownloadLink.href = resultUrl;
+        videoDownloadLink.download = `dahmouni-video.${ext}`;
+        videoResultInfo.textContent = `${W}×${H} · ${ext.toUpperCase()} · ${(blob.size / 1048576).toFixed(1)} Mo`;
+        videoResultBox.style.display = 'block';
+        videoResultBox.scrollIntoView({ behavior: 'smooth' });
+      } catch (err) {
+        console.error('Erreur rendu vidéo :', err);
+        alert('Erreur lors du rendu de la vidéo : ' + err.message);
+        if (recorder && recorder.state !== 'inactive') recorder.stop();
+      } finally {
+        document.removeEventListener('visibilitychange', onVisibility);
+        src.pause();
+        src.removeAttribute('src');
+        src.load();
+        if (stream) stream.getTracks().forEach(track => track.stop());
+        audioCtx.close().catch(() => {});
+        videoLoader.style.display = 'none';
+        videoRenderBtn.disabled = false;
+        isRendering = false;
+      }
+    }
+
+    videoRenderBtn.addEventListener('click', renderVideo);
+
+    // ----- Aperçu : même fonction de dessin que le rendu, en résolution réduite -----
+    const PREVIEW_SCALE = 0.6;
+    const previewCtx = videoPreviewCanvas.getContext('2d');
+
+    function sizePreviewCanvas() {
+      const hasVideo = videoBgPreview.videoWidth > 0;
+      const size = hasVideo ? getOutputSize(videoBgPreview.videoWidth, videoBgPreview.videoHeight) : { w: 1920, h: 1080 };
+      videoPreviewCanvas.width = Math.round(size.w * PREVIEW_SCALE);
+      videoPreviewCanvas.height = Math.round(size.h * PREVIEW_SCALE);
+      previewCtx.imageSmoothingQuality = 'high';
+    }
+    sizePreviewCanvas();
+
+    videoPreviewCanvas.addEventListener('click', () => {
+      if (!videoBgPreview.src) return;
+      previewUserPaused = !previewUserPaused;
+      if (previewUserPaused) videoBgPreview.pause();
+      else videoBgPreview.play().catch(() => {});
+    });
+
+    function previewLoop() {
+      const visible = videoModule.style.display !== 'none';
+      if (!visible || isRendering) {
+        if (!videoBgPreview.paused) videoBgPreview.pause();
+      } else {
+        if (videoBgPreview.src && videoBgPreview.paused && !previewUserPaused) videoBgPreview.play().catch(() => {});
+        const d = videoBgPreview.duration;
+        const fade = isFinite(d) && d > 0 ? computeFade(videoBgPreview.currentTime, d) : 1;
+        drawVideoFrame(previewCtx, videoPreviewCanvas.width, videoPreviewCanvas.height,
+          videoBgPreview, videoMainTitleInput.value.trim(), videoSubTitleInput.value.trim(), fade);
+      }
+      requestAnimationFrame(previewLoop);
+    }
+    warmFonts();
+    previewLoop();
+</script>
 
   <!-- Service Worker -->
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
     }
-  </script>
+</script>
 <!-- mastercode:modules:start -->
 
 <style id="mastercode-signature-style">
